@@ -1,0 +1,49 @@
+---
+// Generic FAQ section — same visual pattern as the GridScore FAQ.
+// Pass the FAQ list from src/data/faqs.ts so the page can emit matching FAQPage JSON-LD.
+import Section from './Section.astro'
+import Col from './Col.astro'
+import Row from './Row.astro'
+import type { Faq } from '../../data/faqs'
+
+type Props = {
+	faqs: Faq[]
+	id?: string
+	title?: string
+	classes?: string
+}
+
+const { faqs, id = 'faq', title = 'Common questions', classes } = Astro.props
+---
+
+<Section id={id} mode="light" surfaceColor classes={classes}>
+	<Row>
+		<Col span="8" classes="lg:col-start-3">
+			<p
+				class="mb-4 text-center font-mono text-xs font-bold uppercase tracking-[0.2em] text-primary-500"
+			>
+				FAQ
+			</p>
+			<h2 class="mb-10 text-center font-headings text-3xl font-semibold leading-tight lg:text-4xl">
+				{title}
+			</h2>
+			<div class="space-y-4">
+				{
+					faqs.map((faq) => (
+						<details class="group rounded-lg bg-white p-6">
+							<summary class="cursor-pointer list-none font-bold text-neutral-700 marker:hidden [&::-webkit-details-marker]:hidden">
+								<span class="flex items-center justify-between gap-4">
+									{faq.q}
+									<span class="text-primary-500 transition-transform duration-200 group-open:rotate-45">
+										+
+									</span>
+								</span>
+							</summary>
+							<p class="mt-4 mb-0 leading-relaxed text-neutral-600">{faq.a}</p>
+						</details>
+					))
+				}
+			</div>
+		</Col>
+	</Row>
+</Section>

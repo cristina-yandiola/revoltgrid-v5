@@ -15,13 +15,18 @@ type Props = {
 	description?: string
 	ogImage?: string
 	canonical?: boolean
+	canonicalURL?: string
+	alternates?: { hreflang: string; href: string }[]
 	noindex?: boolean
 }
 
-const { title, description, ogImage, canonical, noindex } = Astro.props
+const { title, description, ogImage, canonical, canonicalURL, alternates, noindex } = Astro.props
 
 // og:image must be an absolute URL for scrapers (LinkedIn/WhatsApp/Slack)
 const ogImageAbs = ogImage ? new URL(ogImage, Astro.site ?? Astro.url).href : undefined
+
+// Canonical must be a single absolute URL; pages may override (e.g. blog posts)
+const canonicalHref = canonicalURL ?? new URL(Astro.url.pathname, Astro.site ?? Astro.url).href
 
 const orgSchema = JSON.stringify({
 	'@context': 'https://schema.org',
@@ -59,17 +64,20 @@ const orgSchema = JSON.stringify({
 	<title>{title}</title>
 	<meta name="description" content={description} />
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content={Astro.url} />
+	<meta property="og:url" content={canonicalHref} />
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />
 	<meta property="og:image" content={ogImageAbs} />
 	<meta property="twitter:card" content="summary_large_image" />
-	<meta property="twitter:url" content={Astro.url} />
+	<meta property="twitter:url" content={canonicalHref} />
 	<meta property="twitter:title" content={title} />
 	<meta property="twitter:description" content={description} />
 	<meta property="twitter:image" content={ogImageAbs} />
 	<script type="application/ld+json" set:html={orgSchema} />
-	<link rel="canonical" href={Astro.url} />
-	{canonical && <link rel="canonical" href={Astro.url} item-prop="url" />}
+	{canonical !== false && <link rel="canonical" href={canonicalHref} />}
+	{
+		alternates &&
+			alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)
+	}
 	{noindex && <meta name="robots" content="noindex,nofollow" />}
 </Fragment>

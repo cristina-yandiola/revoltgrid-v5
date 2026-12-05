@@ -21,13 +21,13 @@ export interface Config {
 }
 
 export const configData: Config = {
-	siteTitle: 'Revolt. Tailwind CSS Astro Starter Kit by Oxygenna',
+	siteTitle: 'Revolt Energy | Find and assess grid connections in Germany',
 	siteDescription:
-		'Revolt is a design and development agency that specializes in creating beautiful and functional websites.',
+		'Grid intelligence and independent advisory for battery storage, renewables and data centres in Germany: GridScore™ connection screening, FCA analysis and grid studies.',
 	ogImage: '/og.jpg',
 	logo: {
 		src: '/favicon.ico',
-		alt: 'Revolt. logo'
+		alt: 'Revolt Energy logo'
 	},
 	canonical: true,
 	noindex: false,

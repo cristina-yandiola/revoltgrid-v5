@@ -1,0 +1,25 @@
+# Revolt Energy
+
+> Revolt Energy (revoltgrid.de) provides grid intelligence software and independent grid advisory for battery energy storage (BESS), renewables and data centers in Germany. Core offers: GridScore™ — a workspace for screening and prioritising grid connection opportunities across the German transmission (380 kV) and distribution (110 kV) grids — plus independent analysis of flexible connection agreements (FCA) and grid connection offers, and project-specific grid studies.
+
+Key facts:
+- Focus: finding and assessing grid connections in Germany for battery storage, renewables and large consumers such as data centers.
+- GridScore™ screens substations using exclusively official public sources (Netztransparenz.de, Marktstammdatenregister, Netzentwicklungsplan, BNetzA netzausbau.de, SMARD, Regelleistung.net).
+- FCA analysis quantifies what a flexible connection agreement's operating limits cost in curtailment, cycles and euros — before signing.
+- Grid advisory covers independent grid studies, risk assessments and support through the German connection process, including the maturity-based Reifegradverfahren at transmission level.
+- Independent: Revolt sells analysis, not projects or transactions.
+
+## Pages
+
+- [Home](https://revoltgrid.de/): Find and assess grid connections in Germany — offers overview.
+- [GridScore™](https://revoltgrid.de/gridscore/): Grid intelligence workspace — screening, scoring and comparing grid connection opportunities.
+- [FCA Analysis](https://revoltgrid.de/fca-analysis/): Independent assessment of flexible connection agreements and connection offers for BESS in Germany.
+- [Grid Advisory](https://revoltgrid.de/grid-strategy/): Independent grid studies, risk assessments and strategic support through the German connection process.
+- [About us](https://revoltgrid.de/about-us/): Who Revolt Energy is.
+- [Blog](https://revoltgrid.de/blog/): Grid intelligence, regulatory developments and practical insights for BESS developers and investors in Germany.
+- [Contact](https://revoltgrid.de/contact/): Get in touch or book a call.
+
+## Articles
+
+- [E.ON's New 110 kV Zuteilungsverfahren](https://revoltgrid.de/blog/eon-110kv-zuteilungsverfahren/): How the criteria-based 110 kV allocation procedure works and how GridScore helps prioritise.
+- [Introducing GridScore™](https://revoltgrid.de/blog/introducing-gridscore/): Smarter grid connection decisions for BESS developers.

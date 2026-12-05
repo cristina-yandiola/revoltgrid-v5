@@ -38,8 +38,11 @@ const articleSchema = {
 }
 ---
 
-<Layout title={`${post.data.title} | Revolt Energy`} description={post.data.description}>
-	<link rel="canonical" href={canonicalURL} slot="head" />
+<Layout
+	title={`${post.data.title} | Revolt Energy`}
+	description={post.data.description}
+	canonicalURL={canonicalURL.toString()}
+>
 	<script type="application/ld+json" set:html={JSON.stringify(articleSchema)} slot="head" />
 	<Section id="article" mode="light" surfaceColor>
 		<article class="mx-auto max-w-3xl">

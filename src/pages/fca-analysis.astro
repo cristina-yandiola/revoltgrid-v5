@@ -8,6 +8,8 @@ import CTA from '../components/blocks/homepage/CTA.astro'
 import ReportMock from '../components/sections/fca/ReportMock.astro'
 import FcaImpactChart from '../components/sections/fca/FcaImpactChart.astro'
 import { Icon } from 'astro-icon/components'
+import FaqSection from '../components/ui/FaqSection.astro'
+import { fcaFaqs, faqSchema } from '../data/faqs'
 
 const SEO = {
 	title: 'FCA Analysis for Battery Storage in Germany | Revolt Energy',
@@ -45,9 +47,23 @@ const questions = [
 	['Is the flexible offer better than waiting for firm?', 'Sooner-but-limited vs later-but-firm is a modelling question. We put numbers on both sides, including firm-capacity options where offered.']
 ]
 
+const serviceSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'Service',
+	'@id': 'https://revoltgrid.de/fca-analysis/#service',
+	name: 'FCA and grid connection offer analysis',
+	serviceType:
+		'Independent assessment of flexible connection agreements (FCA) and grid connection offers for battery storage',
+	description: SEO.description,
+	provider: { '@id': 'https://revoltgrid.de/#organization' },
+	areaServed: 'Germany',
+	audience: { '@type': 'BusinessAudience', name: 'BESS developers and investors' }
+}
 ---
 
 <Layout title={SEO.title} description={SEO.description}>
+	<script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} slot="head" />
+	<script type="application/ld+json" set:html={JSON.stringify(faqSchema(fcaFaqs))} slot="head" />
 	<Section id="fca-hero" mode="light" surfaceColor classes="!pb-12">
 		<div class="mx-auto grid max-w-6xl items-center gap-14 py-10 lg:grid-cols-[1.15fr_0.85fr] lg:py-16">
 		<div>
@@ -142,6 +158,8 @@ const questions = [
 			</div>
 		</div>
 	</Section>
+
+	<FaqSection id="fca-faq" faqs={fcaFaqs} title="FCA basics" />
 
 	<section class="bg-surface-950 py-16 text-white">
 		<div class="container mx-auto max-w-5xl px-6">

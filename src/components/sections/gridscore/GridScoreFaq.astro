@@ -4,28 +4,7 @@ import Section from '../../ui/Section.astro'
 import Col from '../../ui/Col.astro'
 import Row from '../../ui/Row.astro'
 
-const faqs = [
-	{
-		q: 'Where does the data come from?',
-		a: "Exclusively from official, publicly accessible sources: redispatch measure lists from Netztransparenz.de at TSO level and official DSO publications at distribution level; the Marktstammdatenregister (Bundesnetzagentur) for plants and grid connection points; the Netzentwicklungsplan project library (netzentwicklungsplan.de) and BNetzA's netzausbau.de monitoring for grid build-out; the grid operators' published connection-capacity indications; and SMARD and Regelleistung.net market data for revenue context. Grid mapping builds on OpenStreetMap data (© OpenStreetMap contributors). Every figure in the workspace traces to its source."
-	},
-	{
-		q: 'Does GridScore guarantee grid capacity at a substation?',
-		a: 'No. GridScore supports early-stage screening and prioritization. Binding capacity confirmations only come from the relevant grid operator through the formal connection process; GridScore helps you decide where that process is worth starting.'
-	},
-	{
-		q: 'What does GridScore cover?',
-		a: "Germany's 380 kV transmission network across all four TSO regions, with progressive expansion into the 110 kV distribution grid. The availability and precision of individual indicators depend on what the relevant grid operators publish."
-	},
-	{
-		q: 'Who is it for?',
-		a: 'BESS developers and investors managing multiple development opportunities — screening new sites, prioritizing an existing pipeline, or evaluating projects for acquisition.'
-	},
-	{
-		q: 'Can Revolt look at a specific project in depth?',
-		a: 'Yes. Project-specific grid risk assessments, connection reviews and strategic support are available through Grid Advisory, independently of a GridScore subscription.'
-	}
-]
+import { gridscoreFaqs as faqs } from '../../../data/faqs'
 ---
 
 <Section id="gridscore-faq" mode="light" classes="!pt-4 lg:!pt-8">

@@ -7,15 +7,30 @@ import GridScoreCapabilities from '../components/sections/gridscore/GridScoreCap
 import GridScoreSupport from '../components/sections/gridscore/GridScoreSupport.astro'
 import GridScoreFaq from '../components/sections/gridscore/GridScoreFaq.astro'
 import CTA from '../components/blocks/homepage/CTA.astro'
+import { gridscoreFaqs, faqSchema } from '../data/faqs'
 
 const SEO = {
 	title: 'GridScore™ — Grid Intelligence Workspace | Revolt Energy',
 	description:
 		'GridScore™ helps BESS developers and investors screen, compare and prioritize grid connection opportunities across Germany — capacity signals, congestion exposure, network build-out and process timing in one workspace.'
 }
+
+const serviceSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'Service',
+	'@id': 'https://revoltgrid.de/gridscore/#service',
+	name: 'GridScore™ grid connection screening',
+	serviceType: 'Grid intelligence software for grid connection screening',
+	description: SEO.description,
+	provider: { '@id': 'https://revoltgrid.de/#organization' },
+	areaServed: 'Germany',
+	audience: { '@type': 'BusinessAudience', name: 'BESS developers and investors' }
+}
 ---
 
 <Layout title={SEO.title} description={SEO.description}>
+	<script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} slot="head" />
+	<script type="application/ld+json" set:html={JSON.stringify(faqSchema(gridscoreFaqs))} slot="head" />
 	<GridScoreHero />
 	<GridScoreMetrics />
 	<GridScoreCapabilities />

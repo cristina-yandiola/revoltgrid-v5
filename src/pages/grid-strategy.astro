@@ -5,18 +5,35 @@ import CTA from '../components/blocks/homepage/CTA.astro'
 import Hero from '../components/sections/grid-strategy/Hero.astro'
 import Services from '../components/sections/grid-strategy/Services.astro'
 import AdvisoryPillars from '../components/sections/grid-strategy/AdvisoryPillars.astro'
+import FaqSection from '../components/ui/FaqSection.astro'
+import { advisoryFaqs, faqSchema } from '../data/faqs'
 
 const SEO = {
 	title: 'Grid Advisory | Revolt Energy',
 	description:
 		'Independent grid studies, project-specific risk assessments and strategic support through the German connection process — for BESS development and investment decisions.'
 }
+
+const serviceSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'Service',
+	'@id': 'https://revoltgrid.de/grid-strategy/#service',
+	name: 'Grid advisory and grid studies',
+	serviceType: 'Independent grid connection advisory for battery storage, renewables and data centers',
+	description: SEO.description,
+	provider: { '@id': 'https://revoltgrid.de/#organization' },
+	areaServed: 'Germany',
+	audience: { '@type': 'BusinessAudience', name: 'BESS developers, investors and large consumers' }
+}
 ---
 
 <Layout title={SEO.title} description={SEO.description}>
+	<script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} slot="head" />
+	<script type="application/ld+json" set:html={JSON.stringify(faqSchema(advisoryFaqs))} slot="head" />
 	<Hero />
 	<Services />
 	<AdvisoryPillars />
+	<FaqSection id="advisory-faq" faqs={advisoryFaqs} />
 	<CTA
 		title="Ready to find your strongest grid position?"
 		text="Discuss your project, development pipeline, or grid-access strategy with Revolt."
